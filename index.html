@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KDrama World — discover Korean and Chinese dramas with English-subtitle watch options.">
+<title>KDrama World | Korean & Chinese Dramas</title>
+<style>
+:root{--pink:#f7a8c8;--hot:#e85b9a;--pale:#fff1f7;--ink:#33212b;--muted:#806b77;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:#fff9fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,#ffe3ef,#fff);padding:22px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #f8d6e5}
+.logo{font-weight:900;font-size:1.55rem;color:#c83e7c;letter-spacing:-.7px}.logo span{color:#33212b}
+nav a{color:#684557;text-decoration:none;margin-left:18px;font-weight:700;font-size:.92rem}
+.hero{padding:54px 6% 42px;background:radial-gradient(circle at 85% 20%,#ffd4e6,transparent 30%),linear-gradient(120deg,#fff0f6,#fff)}
+.hero small{color:#d44987;font-weight:800;text-transform:uppercase;letter-spacing:2px}
+.hero h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;max-width:720px;margin:12px 0}
+.hero p{color:var(--muted);max-width:600px;line-height:1.65}
+.pill{display:inline-block;background:#fff;border:1px solid #f5c5da;border-radius:30px;padding:9px 14px;margin:5px 5px 0 0;color:#a63b70;font-weight:700;font-size:.85rem}
+.controls{padding:24px 6% 8px;display:flex;gap:12px;flex-wrap:wrap}
+input,select{border:1px solid #efc8d9;border-radius:12px;padding:13px 15px;font-size:1rem;background:#fff;color:var(--ink)}
+input{flex:1;min-width:220px} select{min-width:155px}
+main{padding:16px 6% 55px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}
+h2{margin:0;font-size:1.5rem}.sub{color:var(--muted);font-size:.92rem;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #f4dce7;border-radius:17px;overflow:hidden;box-shadow:0 6px 22px #7d31500b;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #7d315018}
+.poster{height:175px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#fff;font-weight:900;font-size:1.25rem;background:linear-gradient(135deg,#e98ab5,#9d5e9f)}
+.poster.china{background:linear-gradient(135deg,#f1a5ad,#9b5479)}.poster.korea{background:linear-gradient(135deg,#a88bd4,#e77ba9)}
+.card-body{padding:14px}.tag{font-size:.73rem;font-weight:800;color:#c3437e;text-transform:uppercase;letter-spacing:.8px}
+.card h3{margin:7px 0 5px;font-size:1.05rem}.meta{font-size:.83rem;color:var(--muted);margin-bottom:12px}
+.card button,.primary{border:0;border-radius:10px;background:var(--hot);color:#fff;padding:10px 13px;font-weight:800;cursor:pointer}
+.card button:hover,.primary:hover{background:#c83e7c}
+.empty{display:none;padding:30px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}
+.notice{margin:26px 0;padding:17px 19px;border-radius:14px;background:#fff0f6;color:#775365;line-height:1.55;font-size:.9rem}
+footer{padding:25px 6%;background:#382633;color:#fbeaf2;font-size:.88rem;line-height:1.6}
+footer a{color:#ffc6df}
+@media(max-width:600px){nav{width:100%}nav a{margin:0 14px 0 0}.hero{padding-top:38px}.poster{height:150px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌸 KDRAMA <span>WORLD</span></div>
+  <nav><a href="#discover">Discover</a><a href="#about">About</a></nav>
+</header>
+<section class="hero">
+  <small>Your drama happy place</small>
+  <h1>Fall in love with your next favourite drama.</h1>
+  <p>Discover Korean and Chinese dramas, explore genres and find authorised places to watch with English subtitles.</p>
+  <span class="pill">🇰🇷 Korean dramas</span><span class="pill">🇨🇳 Chinese dramas</span><span class="pill">🇬🇧 English subtitles</span>
+</section>
+<section class="controls" id="discover">
+  <input id="search" type="search" placeholder="Search drama titles or genres…" aria-label="Search dramas">
+  <select id="country" aria-label="Filter by country"><option value="all">All countries</option><option value="Korean">Korean</option><option value="Chinese">Chinese</option></select>
+  <select id="genre" aria-label="Filter by genre"><option value="all">All genres</option><option>Romance</option><option>Comedy</option><option>Fantasy</option><option>Historical</option><option>Thriller</option></select>
+</section>
+<main>
+  <div class="section-head"><div><h2>Discover dramas ✨</h2><div class="sub">A starter collection — more titles can be added anytime.</div></div></div>
+  <div class="grid" id="dramaGrid"></div>
+  <div class="empty" id="empty">No dramas match your search. Try another title or filter.</div>
+  <div class="notice"><strong>About watch links:</strong> KDrama World is a discovery site. It does not host or upload copyrighted episodes. Use the watch-options button to find the title on authorised services; availability and English subtitles can vary by country.</div>
+  <section id="about"><h2>Made for drama lovers 💗</h2><p class="sub">KDrama World helps fans discover Korean and Chinese series in one simple place. The site is free to browse. Advertising may be added later, subject to approval from an advertising provider.</p></section>
+</main>
+<footer>© 2026 KDrama World · A fan-made drama discovery website.<br>We are not affiliated with the studios or streaming services that own the dramas. Please support official releases.</footer>
+<script>
+const dramas = [
+ {title:"Crash Landing on You",country:"Korean",genre:"Romance",year:"2019",style:"korea"},
+ {title:"Business Proposal",country:"Korean",genre:"Comedy",year:"2022",style:"korea"},
+ {title:"Lovely Runner",country:"Korean",genre:"Fantasy",year:"2024",style:"korea"},
+ {title:"Queen of Tears",country:"Korean",genre:"Romance",year:"2024",style:"korea"},
+ {title:"Love Between Fairy and Devil",country:"Chinese",genre:"Fantasy",year:"2022",style:"china"},
+ {title:"Hidden Love",country:"Chinese",genre:"Romance",year:"2023",style:"china"},
+ {title:"When I Fly Towards You",country:"Chinese",genre:"Romance",year:"2023",style:"china"},
+ {title:"The Story of Yanxi Palace",country:"Chinese",genre:"Historical",year:"2018",style:"china"},
+ {title:"The Glory",country:"Korean",genre:"Thriller",year:"2022",style:"korea"},
+ {title:"Put Your Head on My Shoulder",country:"Chinese",genre:"Comedy",year:"2019",style:"china"}
+];
+const grid=document.getElementById("dramaGrid"), search=document.getElementById("search"), country=document.getElementById("country"), genre=document.getElementById("genre"), empty=document.getElementById("empty");
+function render(){
+ const q=search.value.toLowerCase().trim();
+ const filtered=dramas.filter(d=>(d.title+" "+d.genre+" "+d.country).toLowerCase().includes(q)&&(country.value==="all"||d.country===country.value)&&(genre.value==="all"||d.genre===genre.value));
+ grid.innerHTML=filtered.map(d=>`<article class="card"><div class="poster ${d.style}">${d.country==="Korean"?"🇰🇷":"🇨🇳"}<br>${d.title}</div><div class="card-body"><div class="tag">${d.country} · ${d.genre}</div><h3>${d.title}</h3><div class="meta">${d.year} · English-subtitle availability varies</div><button onclick="watchOptions('${encodeURIComponent(d.title)}')">Find watch options ↗</button></div></article>`).join("");
+ empty.style.display=filtered.length?"none":"block";
+}
+function watchOptions(encodedTitle){
+ const title=decodeURIComponent(encodedTitle);
+ const query=encodeURIComponent(title);
+ window.open("https://www.viki.com/search?q="+query,"_blank","noopener");
+}
+[search,country,genre].forEach(el=>el.addEventListener("input",render));
+render();
+</script>
+</body>
+</html>
