@@ -1,99 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KDrama World</title>
 <style>
-:root{--pink:#f4a6c7;--deep:#b83270;--pale:#fff0f6;--ink:#382431}
-*{box-sizing:border-box}
-body{margin:0;background:#fff8fb;color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#f8c5da,#fce8f1);padding:24px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:clamp(25px,5vw,38px);font-weight:900;color:#8f2457;letter-spacing:-1px}
-.tag{margin-top:5px;color:#70485c}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-nav a{color:#8f2457;text-decoration:none;font-weight:bold;padding:10px 13px;border-radius:22px}
-nav a:hover{background:white}
-.hero{padding:48px 6%;background:linear-gradient(110deg,#fff0f6,#fbd6e6);text-align:center}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px;color:#8f2457}
-.hero p{max-width:650px;margin:0 auto 22px;line-height:1.6}
-.search-wrap{max-width:650px;margin:auto;display:flex;gap:8px}
-input,select{border:1px solid #edbfd2;background:white;border-radius:12px;padding:13px;font-size:15px;min-width:0}
-input{flex:1}
-main{padding:32px 6% 55px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
-h2{color:#8f2457;margin:34px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:17px}
-.card{background:white;border:1px solid #f2d5e1;border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #8f245710}
-.poster{height:190px;background:linear-gradient(145deg,#f6b7d0,#fceaf2);display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;color:#8f2457;font-size:21px;font-weight:900}
-.card-body{padding:13px}
-.card h3{font-size:16px;margin:0 0 7px}
-.meta{font-size:12px;color:#896b7a;margin-bottom:12px}
-.card p{font-size:13px;line-height:1.45;min-height:38px;color:#674e5b}
-button{border:0;border-radius:22px;background:#c13d7c;color:white;padding:10px 14px;font-weight:bold;cursor:pointer}
-button:hover{background:#98265d}
-.empty{display:none;padding:20px;background:white;border-radius:12px}
-footer{text-align:center;background:#fbe3ed;padding:25px;color:#70485c}
-.modal{display:none;position:fixed;inset:0;background:#25121dcc;z-index:5;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:white;border-radius:20px;padding:28px;max-width:420px;text-align:center}
-.modal-box h2{margin-top:0}
-.modal-box p{line-height:1.6}
-.close{background:#6b5260;margin-top:8px}
-@media(max-width:520px){header{padding:20px 5%}.hero{padding:38px 5%}main{padding:25px 5%}.poster{height:165px}}
-</style>
-</head>
-<body>
-<header>
-  <div><div class="brand">♡ KDrama World</div><div class="tag">Your little world of Korean & Chinese dramas</div></div>
-  <nav><a href="#series">Series</a><a href="#movies">Movies</a><a href="#about">About</a></nav>
-</header>
-<section class="hero">
-  <h1>Find your next favourite drama ✨</h1>
-  <p>Explore Korean and Chinese series and movies, discover new stories, and keep your watchlist growing. Streaming inside KDrama World is coming soon.</p>
-  <div class="search-wrap"><input id="search" type="search" placeholder="Search titles, genres or countries..." aria-label="Search titles"></div>
-</section>
-<main>
-  <div class="filters">
-    <select id="country" aria-label="Filter by country"><option value="">All countries</option><option>Korea</option><option>China</option></select>
-    <select id="genre" aria-label="Filter by genre"><option value="">All genres</option><option>Romance</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Thriller</option></select>
-  </div>
-  <section id="series"><h2>Popular Series</h2><div class="grid" id="seriesGrid"></div></section>
-  <section id="movies"><h2>Movies</h2><div class="grid" id="moviesGrid"></div></section>
-  <p class="empty" id="empty">No titles match your search. Try another title or filter.</p>
-  <section id="about"><h2>About KDrama World</h2><p>Welcome! This is a drama discovery site for fans of Korean and Chinese entertainment. We are working towards bringing authorised streaming options to this website. Full-episode streaming is not available yet.</p></section>
-</main>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff9fc;color:#382431}
+header,.hero,footer{padding:24px 6%;background:linear-gradient(120deg,#f8c5da,#fce8f1)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:32px;font-weight:900;color:#8f2457}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#8f2457;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding-top:45px;padding-bottom:45px}.hero h1{color:#8f2457;font-size:clamp(30px,6vw,46px)}
+input,select{padding:12px;border:1px solid #edbfd2;border-radius:12px;background:white;font-size:15px}.search{width:min(620px,100%)}
+main{padding:24px 6% 50px}h2{color:#8f2457;margin-top:30px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}
+.card{background:white;border:1px solid #f1d4e0;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #8f245710}
+.poster{height:175px;background:linear-gradient(145deg,#f4b6d0,#fceaf2);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#8f2457;font-size:20px;font-weight:bold}
+.card-body{padding:13px}.card h3{font-size:16px;margin:0 0 8px}.meta,.note{font-size:12px;color:#896b7a}.card p{font-size:13px;line-height:1.4;min-height:36px}
+button{border:0;border-radius:20px;padding:9px 11px;font-weight:bold;cursor:pointer}.save{background:#fbe0ec;color:#98265d}.save.saved{background:#98265d;color:white}.watch{background:#c13d7c;color:white}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{display:none;background:white;padding:16px;border-radius:12px}
+footer{text-align:center;color:#70485c}.modal{display:none;position:fixed;inset:0;background:#25121dcc;align-items:center;justify-content:center;padding:20px}
+.box{background:white;border-radius:18px;padding:25px;max-width:400px;text-align:center}.box h2{margin-top:0}.close{background:#6b5260;color:white}
+</style></head><body>
+<header><div><div class="brand">♡ KDrama World</div><div>Your little world of Korean & Chinese dramas</div></div>
+<nav><a href="#series">Series</a><a href="#movies">Movies</a><a href="#watchlist">My Watchlist</a></nav></header>
+<section class="hero"><h1>Find your next favourite drama ✨</h1>
+<p>Explore Korean and Chinese dramas, discover new stories, and save the ones you want to watch.</p>
+<input id="search" class="search" placeholder="Search titles, genres or countries..."></section>
+<main><div class="filters"><select id="country"><option value="">All countries</option><option>Korea</option><option>China</option></select>
+<select id="genre"><option value="">All genres</option><option>Romance</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Thriller</option></select></div>
+<section id="series"><h2>Popular Series</h2><div class="grid" id="seriesGrid"></div></section>
+<section id="movies"><h2>Movies</h2><div class="grid" id="moviesGrid"></div></section><p class="empty" id="empty">No titles match your search.</p>
+<section id="watchlist"><h2>♡ My Watchlist</h2><p class="note">Saved titles stay in this browser on this device.</p><div class="grid" id="watchGrid"></div><p class="empty" id="watchEmpty">Your list is empty. Tap “＋ My List” on a title to save it.</p></section>
+<section><h2>About KDrama World</h2><p>We are working towards bringing authorised streaming options to this website. Full-episode streaming is not available yet.</p></section></main>
 <footer>♡ KDrama World · Made for drama lovers</footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box"><h2 id="modalTitle">Streaming coming soon 💗</h2><p id="modalText">We're working on bringing authorised streaming to KDrama World. Please check back later!</p><button class="close" id="closeModal">Close</button></div>
-</div>
+<div class="modal" id="modal"><div class="box"><h2>Streaming coming soon 💗</h2><p id="modalText">Full episodes are not available yet.</p><button class="close" id="close">Close</button></div></div>
 <script>
-const series = [
- {title:"Crash Landing on You",country:"Korea",genre:"Romance",desc:"A heartfelt romance across two very different worlds."},
- {title:"Business Proposal",country:"Korea",genre:"Romance",desc:"A funny office romance full of unexpected twists."},
- {title:"Lovely Runner",country:"Korea",genre:"Fantasy",desc:"A fan gets a chance to change the past for someone she loves."},
- {title:"Queen of Tears",country:"Korea",genre:"Drama",desc:"A married couple face love, family and difficult choices."},
- {title:"Hidden Love",country:"China",genre:"Romance",desc:"A sweet story of first love and growing up."},
- {title:"When I Fly Towards You",country:"China",genre:"Romance",desc:"A warm youth romance about friendship and love."},
- {title:"Love Between Fairy and Devil",country:"China",genre:"Fantasy",desc:"A fantasy romance between two unlikely souls."},
- {title:"The Double",country:"China",genre:"Drama",desc:"A woman fights to reclaim her life and identity."}
-];
-const movies = [
- {title:"20th Century Girl",country:"Korea",genre:"Romance",desc:"A nostalgic coming-of-age love story."},
- {title:"Soulmate",country:"Korea",genre:"Drama",desc:"A moving story about friendship and life."},
- {title:"Us and Them",country:"China",genre:"Romance",desc:"Two people look back on a love that shaped them."},
- {title:"The Yin-Yang Master",country:"China",genre:"Fantasy",desc:"A fantasy adventure filled with mystery."}
-];
-const all=[...series,...movies];
-const seriesGrid=document.getElementById("seriesGrid"), moviesGrid=document.getElementById("moviesGrid");
-function card(item){return `<article class="card" data-title="${item.title.toLowerCase()}" data-country="${item.country}" data-genre="${item.genre}"><div class="poster">${item.title}</div><div class="card-body"><h3>${item.title}</h3><div class="meta">${item.country} · ${item.genre}</div><p>${item.desc}</p><button type="button" class="watch">Streaming coming soon</button></div></article>`}
-seriesGrid.innerHTML=series.map(card).join("");
-moviesGrid.innerHTML=movies.map(card).join("");
-const modal=document.getElementById("modal");
-document.addEventListener("click",e=>{if(e.target.classList.contains("watch")){document.getElementById("modalText").textContent="We're working on bringing authorised streaming to KDrama World. "+e.target.closest(".card").querySelector("h3").textContent+" will be available here when streaming rights are in place. Please check back later!";modal.style.display="flex"}});
-document.getElementById("closeModal").onclick=()=>modal.style.display="none";
-modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none"});
-function filter(){const q=document.getElementById("search").value.toLowerCase(),c=document.getElementById("country").value,g=document.getElementById("genre").value;let visible=0;document.querySelectorAll(".card").forEach(el=>{const ok=el.dataset.title.includes(q)||el.textContent.toLowerCase().includes(q);const show=ok&&(!c||el.dataset.country===c)&&(!g||el.dataset.genre===g);el.style.display=show?"":"none";if(show)visible++});document.getElementById("empty").style.display=visible?"none":"block"}
-["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));
-</script>
-</body>
-  </html>
+const series=[
+["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds."],
+["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists."],
+["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past."],
+["Queen of Tears","Korea","Drama","A married couple face love and difficult choices."],
+["Hidden Love","China","Romance","A sweet story of first love and growing up."],
+["When I Fly Towards You","China","Romance","A warm youth romance about friendship and love."],
+["Love Between Fairy and Devil","China","Fantasy","A fantasy romance between two unlikely souls."],
+["The Double","China","Drama","A woman fights to reclaim her life and identity."]
+].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3]}));
+const movies=[
+["20th Century Girl","Korea","Romance","A nostalgic coming-of-age love story."],
+["Soulmate","Korea","Drama","A moving story about friendship and life."],
+["Us and Them","China","Romance","Two people look back on a love that shaped them."],
+["The Yin-Yang Master","China","Fantasy","A fantasy adventure filled with mystery."]
+].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3]}));
+const all=[...series,...movies],key="kdramaWorldWatchlist";
+function saved(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function card(x){let yes=saved().includes(x.title);return `<article class="card" data-title="${x.title.toLowerCase()}" data-country="${x.country}" data-genre="${x.genre}"><div class="poster">${x.title}</div><div class="card-body"><h3>${x.title}</h3><div class="meta">${x.country} · ${x.genre}</div><p>${x.desc}</p><div class="actions"><button class="save ${yes?'saved':''}" data-save="${x.title}">${yes?'✓ Added':'＋ My List'}</button><button class="watch" data-watch="${x.title}">Watch</button></div></div></article>`}
+function render(){seriesGrid.innerHTML=series.map(card).join("");moviesGrid.innerHTML=movies.map(card).join("");renderList();filter()}
+function renderList(){let list=all.filter(x=>saved().includes(x.title));watchGrid.innerHTML=list.map(card).join("");watchEmpty.style.display=list.length?"none":"block"}
+function filter(){let q=search.value.toLowerCase(),c=country.value,g=genre.value,n=0;document.querySelectorAll("#seriesGrid .card,#moviesGrid .card").forEach(el=>{let ok=(el.textContent.toLowerCase().includes(q))&&(!c||el.dataset.country===c)&&(!g||el.dataset.genre===g);el.style.display=ok?"":"none";if(ok)n++});empty.style.display=n?"none":"block"}
+document.addEventListener("click",e=>{let s=e.target.closest("[data-save]");if(s){let t=s.dataset.save,a=saved();a=a.includes(t)?a.filter(v=>v!==t):[...a,t];localStorage.setItem(key,JSON.stringify(a));render()}let w=e.target.closest("[data-watch]");if(w){modalText.textContent=w.dataset.watch+" will be available here when authorised streaming rights are in place. Full episodes are not available yet.";modal.style.display="flex"}});
+close.onclick=()=>modal.style.display="none";modal.onclick=e=>{if(e.target===modal)modal.style.display="none"};
+["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));render();
+</script></body></html>
