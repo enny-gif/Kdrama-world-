@@ -11,7 +11,20 @@ input,select{padding:12px;border:1px solid #edbfd2;border-radius:12px;background
 main{padding:24px 6% 50px}h2{color:#8f2457;margin-top:30px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}
 .card{background:white;border:1px solid #f1d4e0;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #8f245710}
-.poster{height:175px;background:linear-gradient(145deg,#f4b6d0,#fceaf2);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#8f2457;font-size:20px;font-weight:bold}
+.poster{
+height:230px;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:14px;
+color:#8f2457;
+font-size:20px;
+font-weight:bold;
+}
 .card-body{padding:13px}.card h3{font-size:16px;margin:0 0 8px}.meta,.note{font-size:12px;color:#896b7a}.card p{font-size:13px;line-height:1.4;min-height:36px}
 button{border:0;border-radius:20px;padding:9px 11px;font-weight:bold;cursor:pointer}.save{background:#fbe0ec;color:#98265d}.save.saved{background:#98265d;color:white}.watch{background:#c13d7c;color:white}
 .actions{display:flex;gap:7px;flex-wrap:wrap}.empty{display:none;background:white;padding:16px;border-radius:12px}
@@ -49,25 +62,26 @@ footer{text-align:center;color:#70485c}.modal{display:none;position:fixed;inset:
 const series=[
 ["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds.",2019,16,"8.7/10"],
 ["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists.",2022,12,"8.1/10"],
-["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past.",2024,16,"9.0/10"],
+["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past.",2024,16,"9.0/10","https://m.media-amazon.com/images/M/MV5BNjYwM2RkMmUtOGU2OS00ZjdlLWE5Y2UtYzRkMzExYjdhNjVlXkEyXkFqcGc%40._V1_.jpg"],
 ["Queen of Tears","Korea","Drama","A married couple face love and difficult choices.",2024,16,"8.2/10"],
 ["Hidden Love","China","Romance","A sweet story of first love and growing up.",2023,25,"8.9/10"],
 ["When I Fly Towards You","China","Romance","A warm youth romance about friendship and love.",2023,24,"8.8/10"],
 ["Love Between Fairy and Devil","China","Fantasy","A fantasy romance between two unlikely souls.",2022,36,"8.6/10"],
 ["The Double","China","Drama","A woman fights to reclaim her life and identity.",2024,40,"8.5/10"]
-].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6]}));
+].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6],poster:x[7]}));
+
 const movies=[
-["20th Century Girl","Korea","Romance","A nostalgic coming-of-age love story."],
-["Soulmate","Korea","Drama","A moving story about friendship and life."],
-["Us and Them","China","Romance","Two people look back on a love that shaped them."],
-["The Yin-Yang Master","China","Fantasy","A fantasy adventure filled with mystery."]
-].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3]}));
+["20th Century Girl","Korea","Romance","A nostalgic coming-of-age love story.",2022,1,"7.4/10"],
+["Soulmate","Korea","Drama","A moving story about friendship and life.",2023,1,"8.0/10"],
+["Us and Them","China","Romance","Two people look back on a love that shaped them.",2018,1,"7.7/10"],
+["The Yin-Yang Master","China","Fantasy","A fantasy adventure filled with mystery.",2021,1,"6.2/10"]
+].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6]}));
 const all=[...series,...movies],key="kdramaWorldWatchlist";
 function saved(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
 function card(x){
 let yes=saved().includes(x.title);
 return `<article class="card" data-title="${x.title.toLowerCase()}" data-country="${x.country}" data-genre="${x.genre}">
-<div class="poster">${x.title}</div>
+<div class="poster" style="background-image:url('${x.poster||""}')">${x.poster?"":x.title}</div>
 <div class="card-body">
 <h3>${x.title}</h3>
 <div class="meta">${x.country} · ${x.genre}</div>
