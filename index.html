@@ -92,7 +92,12 @@ modal.style.display="flex";
 }
 }
 });
-close.onclick=()=>modal.style.display="none";modal.onclick=e=>{if(e.target===modal)modal.style.display="none"};
+document.getElementById("close").addEventListener("click",function(){
+document.getElementById("modal").style.display="none";
+});
+document.getElementById("modal").addEventListener("click",function(e){
+if(e.target===this)this.style.display="none";
+});
 ["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));render();
 </script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
