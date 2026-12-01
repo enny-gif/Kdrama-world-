@@ -87,6 +87,8 @@ let d=e.target.closest("[data-details]");
 if(d){
 let drama=all.find(x=>x.title===d.dataset.details);
 if(drama){
+modalText.style.whiteSpace="pre-line";
+modalText.style.textAlign="left";
 modalText.textContent=drama.title+"\n\nRelease year: "+drama.year+"\nCountry: "+drama.country+"\nGenre: "+drama.genre+"\nEpisodes: "+drama.episodes+"\nRating: "+drama.rating+"\n\nStoryline: "+drama.desc+"\n\nStreaming coming soon 💗";
 modal.style.display="flex";
 }
