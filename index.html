@@ -64,11 +64,34 @@ const movies=[
 ].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3]}));
 const all=[...series,...movies],key="kdramaWorldWatchlist";
 function saved(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
-function card(x){let yes=saved().includes(x.title);return `<article class="card" data-title="${x.title.toLowerCase()}" data-country="${x.country}" data-genre="${x.genre}"><div class="poster">${x.title}</div><div class="card-body"><h3>${x.title}</h3><div class="meta">${x.country} · ${x.genre}</div><p>${x.desc}</p><div class="actions"><button class="save ${yes?'saved':''}" data-save="${x.title}">${yes?'✓ Added':'＋ My List'}</button><button class="watch" data-watch="${x.title}">Watch</button></div></div></article>`}
-function render(){seriesGrid.innerHTML=series.map(card).join("");moviesGrid.innerHTML=movies.map(card).join("");renderList();filter()}
+function card(x){
+let yes=saved().includes(x.title);
+return `<article class="card" data-title="${x.title.toLowerCase()}" data-country="${x.country}" data-genre="${x.genre}">
+<div class="poster">${x.title}</div>
+<div class="card-body">
+<h3>${x.title}</h3>
+<div class="meta">${x.country} · ${x.genre}</div>
+<p>${x.desc}</p>
+<div class="actions">
+<button class="save ${yes?'saved':''}" data-save="${x.title}">${yes?'✓ Added':'＋ My List'}</button>
+<button class="watch" data-watch="${x.title}">Watch</button>
+<button class="save" data-details="${x.title}">More Details</button>
+</div>
+</div></article>`;
+}function render(){seriesGrid.innerHTML=series.map(card).join("");moviesGrid.innerHTML=movies.map(card).join("");renderList();filter()}
 function renderList(){let list=all.filter(x=>saved().includes(x.title));watchGrid.innerHTML=list.map(card).join("");watchEmpty.style.display=list.length?"none":"block"}
 function filter(){let q=search.value.toLowerCase(),c=country.value,g=genre.value,n=0;document.querySelectorAll("#seriesGrid .card,#moviesGrid .card").forEach(el=>{let ok=(el.textContent.toLowerCase().includes(q))&&(!c||el.dataset.country===c)&&(!g||el.dataset.genre===g);el.style.display=ok?"":"none";if(ok)n++});empty.style.display=n?"none":"block"}
 document.addEventListener("click",e=>{let s=e.target.closest("[data-save]");if(s){let t=s.dataset.save,a=saved();a=a.includes(t)?a.filter(v=>v!==t):[...a,t];localStorage.setItem(key,JSON.stringify(a));render()}let w=e.target.closest("[data-watch]");if(w){modalText.textContent=w.dataset.watch+" will be available here when authorised streaming rights are in place. Full episodes are not available yet.";modal.style.display="flex"}});
+document.addEventListener("click",e=>{
+let d=e.target.closest("[data-details]");
+if(d){
+let drama=all.find(x=>x.title===d.dataset.details);
+if(drama){
+modalText.textContent=drama.title+"\n\nCountry: "+drama.country+"\nGenre: "+drama.genre+"\n\n"+drama.desc;
+modal.style.display="flex";
+}
+}
+});
 close.onclick=()=>modal.style.display="none";modal.onclick=e=>{if(e.target===modal)modal.style.display="none"};
 ["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));render();
 </script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
