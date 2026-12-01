@@ -55,27 +55,55 @@ footer{text-align:center;color:#70485c}.modal{display:none;position:fixed;inset:
 <button id="logoutBtn" class="save" style="display:none">Log Out</button>
 
 <p id="authMessage"></p>
-</section><section><h2>About KDrama World</h2><p>We are working towards bringing authorised streaming options to this website. Full-episode streaming is not available yet.</p></section></main>
+</section>
+<section id="streaming">
+<h2>🎬 Watch Dramas</h2>
+<p>Choose a drama and explore its episodes.</p>
+
+<div style="background:#241522;color:white;padding:35px 15px;border-radius:16px;text-align:center;margin-bottom:15px;">
+<div style="font-size:55px;">▶️</div>
+<h3>Welcome to KDrama World Cinema</h3>
+<p>Full episodes coming soon 💗</p>
+<p>We're working towards authorised streaming access.</p>
+</div>
+
+<h3 style="color:#8f2457;">Select an Episode</h3>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button class="watch" onclick="alert('Episode 1 is coming soon! 💗')">Episode 1</button>
+<button class="watch" onclick="alert('Episode 2 is coming soon! 💗')">Episode 2</button>
+<button class="watch" onclick="alert('Episode 3 is coming soon! 💗')">Episode 3</button>
+<button class="watch" onclick="alert('Episode 4 is coming soon! 💗')">Episode 4</button>
+</div>
+
+<br>
+<label style="color:#8f2457;font-weight:bold;">Subtitles:</label>
+<select disabled>
+<option>English subtitles coming soon</option>
+</select>
+</section>
+<section><h2>About KDrama World</h2></section>
+</main>
 <footer>♡ KDrama World · Made for drama lovers</footer>
 <div class="modal" id="modal"><div class="box"><h2>Streaming coming soon 💗</h2><p id="modalText">Full episodes are not available yet.</p><button class="close" id="close">Close</button></div></div>
 <script>
 const series=[
-["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds.",2019,16,"8.7/10"],
-["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists.",2022,12,"8.1/10"],
-["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past.",2024,16,"9.0/10","https://m.media-amazon.com/images/M/MV5BNjYwM2RkMmUtOGU2OS00ZjdlLWE5Y2UtYzRkMzExYjdhNjVlXkEyXkFqcGc%40._V1_.jpg"],
-["Queen of Tears","Korea","Drama","A married couple face love and difficult choices.",2024,16,"8.2/10"],
-["Hidden Love","China","Romance","A sweet story of first love and growing up.",2023,25,"8.9/10"],
-["When I Fly Towards You","China","Romance","A warm youth romance about friendship and love.",2023,24,"8.8/10"],
-["Love Between Fairy and Devil","China","Fantasy","A fantasy romance between two unlikely souls.",2022,36,"8.6/10"],
-["The Double","China","Drama","A woman fights to reclaim her life and identity.",2024,40,"8.5/10"]
+["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds.",2019,16,"8.7/10",""],
+["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists.",2022,12,"8.1/10",""],
+["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past.",2024,16,"9.0/10",""],
+["Queen of Tears","Korea","Drama","A married couple face love and difficult choices.",2024,16,"8.2/10",""],
+["Hidden Love","China","Romance","A sweet story of first love and growing up.",2023,25,"8.9/10",""],
+["When I Fly Towards You","China","Romance","A warm youth romance about friendship and love.",2023,24,"8.8/10",""],
+["Love Between Fairy and Devil","China","Fantasy","A fantasy romance between two unlikely souls.",2022,36,"8.6/10",""],
+["The Double","China","Drama","A woman fights to reclaim her life and identity.",2024,40,"8.5/10",""]
 ].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6],poster:x[7]}));
 
 const movies=[
-["20th Century Girl","Korea","Romance","A nostalgic coming-of-age love story.",2022,1,"7.4/10"],
-["Soulmate","Korea","Drama","A moving story about friendship and life.",2023,1,"8.0/10"],
-["Us and Them","China","Romance","Two people look back on a love that shaped them.",2018,1,"7.7/10"],
-["The Yin-Yang Master","China","Fantasy","A fantasy adventure filled with mystery.",2021,1,"6.2/10"]
-].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6]}));
+["20th Century Girl","Korea","Romance","A nostalgic coming-of-age love story.",2022,1,"7.4/10",""],
+["Soulmate","Korea","Drama","A moving story about friendship and life.",2023,1,"8.0/10",""],
+["Us and Them","China","Romance","Two people look back on a love that shaped them.",2018,1,"7.7/10",""],
+["The Yin-Yang Master","China","Fantasy","A fantasy adventure filled with mystery.",2021,1,"6.2/10",""]
+].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6],poster:x[7]}));
 const all=[...series,...movies],key="kdramaWorldWatchlist";
 function saved(){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
 function card(x){
