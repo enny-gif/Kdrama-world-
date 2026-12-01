@@ -28,7 +28,21 @@ footer{text-align:center;color:#70485c}.modal{display:none;position:fixed;inset:
 <section id="series"><h2>Popular Series</h2><div class="grid" id="seriesGrid"></div></section>
 <section id="movies"><h2>Movies</h2><div class="grid" id="moviesGrid"></div></section><p class="empty" id="empty">No titles match your search.</p>
 <section id="watchlist"><h2>♡ My Watchlist</h2><p class="note">Saved titles stay in this browser on this device.</p><div class="grid" id="watchGrid"></div><p class="empty" id="watchEmpty">Your list is empty. Tap “＋ My List” on a title to save it.</p></section>
-<section><h2>About KDrama World</h2><p>We are working towards bringing authorised streaming options to this website. Full-episode streaming is not available yet.</p></section></main>
+<section id="account">
+<h2>♡ Join KDrama World</h2>
+<p>Create an account or log in to your account.</p>
+
+<input id="authEmail" type="email" placeholder="Your email address">
+<br><br>
+<input id="authPassword" type="password" placeholder="Create a password">
+<br><br>
+
+<button id="signupBtn" class="watch">Create Account</button>
+<button id="loginBtn" class="save">Log In</button>
+<button id="logoutBtn" class="save" style="display:none">Log Out</button>
+
+<p id="authMessage"></p>
+</section><section><h2>About KDrama World</h2><p>We are working towards bringing authorised streaming options to this website. Full-episode streaming is not available yet.</p></section></main>
 <footer>♡ KDrama World · Made for drama lovers</footer>
 <div class="modal" id="modal"><div class="box"><h2>Streaming coming soon 💗</h2><p id="modalText">Full episodes are not available yet.</p><button class="close" id="close">Close</button></div></div>
 <script>
@@ -57,4 +71,64 @@ function filter(){let q=search.value.toLowerCase(),c=country.value,g=genre.value
 document.addEventListener("click",e=>{let s=e.target.closest("[data-save]");if(s){let t=s.dataset.save,a=saved();a=a.includes(t)?a.filter(v=>v!==t):[...a,t];localStorage.setItem(key,JSON.stringify(a));render()}let w=e.target.closest("[data-watch]");if(w){modalText.textContent=w.dataset.watch+" will be available here when authorised streaming rights are in place. Full episodes are not available yet.";modal.style.display="flex"}});
 close.onclick=()=>modal.style.display="none";modal.onclick=e=>{if(e.target===modal)modal.style.display="none"};
 ["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));render();
+</script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBGNSNY2GbtWDQlenBqi2aUd_ahvO5r7lw",
+  authDomain: "kdrama-world-83c86.firebaseapp.com",
+  projectId: "kdrama-world-83c86",
+  storageBucket: "kdrama-world-83c86.firebasestorage.app",
+  messagingSenderId: "384864367786",
+  appId: "1:384864367786:web:4e8261c170363ba597ccd3",
+  measurementId: "G-HEGK0W7RCJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const emailInput = document.getElementById("authEmail");
+const passwordInput = document.getElementById("authPassword");
+const message = document.getElementById("authMessage");
+
+document.getElementById("signupBtn").onclick = async () => {
+  try {
+    await auth.createUserWithEmailAndPassword(
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+    message.textContent = "Account created successfully! Welcome to KDrama World ❤️";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await auth.signInWithEmailAndPassword(
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+    message.textContent = "Welcome back! ❤️";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await auth.signOut();
+  message.textContent = "You have logged out.";
+};
+
+auth.onAuthStateChanged(user => {
+  document.getElementById("signupBtn").style.display = user ? "none" : "inline-block";
+  document.getElementById("loginBtn").style.display = user ? "none" : "inline-block";
+  document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
+
+  if (user) {
+    message.textContent = "Logged in as " + user.email;
+  }
+});
 </script></body></html>
