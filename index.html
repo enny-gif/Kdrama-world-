@@ -47,15 +47,15 @@ footer{text-align:center;color:#70485c}.modal{display:none;position:fixed;inset:
 <div class="modal" id="modal"><div class="box"><h2>Streaming coming soon 💗</h2><p id="modalText">Full episodes are not available yet.</p><button class="close" id="close">Close</button></div></div>
 <script>
 const series=[
-["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds."],
-["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists."],
-["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past."],
-["Queen of Tears","Korea","Drama","A married couple face love and difficult choices."],
-["Hidden Love","China","Romance","A sweet story of first love and growing up."],
-["When I Fly Towards You","China","Romance","A warm youth romance about friendship and love."],
-["Love Between Fairy and Devil","China","Fantasy","A fantasy romance between two unlikely souls."],
-["The Double","China","Drama","A woman fights to reclaim her life and identity."]
-].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3]}));
+["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds.",2019,16,"8.7/10"],
+["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists.",2022,12,"8.1/10"],
+["Lovely Runner","Korea","Fantasy","A fan gets a chance to change the past.",2024,16,"9.0/10"],
+["Queen of Tears","Korea","Drama","A married couple face love and difficult choices.",2024,16,"8.2/10"],
+["Hidden Love","China","Romance","A sweet story of first love and growing up.",2023,25,"8.9/10"],
+["When I Fly Towards You","China","Romance","A warm youth romance about friendship and love.",2023,24,"8.8/10"],
+["Love Between Fairy and Devil","China","Fantasy","A fantasy romance between two unlikely souls.",2022,36,"8.6/10"],
+["The Double","China","Drama","A woman fights to reclaim her life and identity.",2024,40,"8.5/10"]
+].map(x=>({title:x[0],country:x[1],genre:x[2],desc:x[3],year:x[4],episodes:x[5],rating:x[6]}));
 const movies=[
 ["20th Century Girl","Korea","Romance","A nostalgic coming-of-age love story."],
 ["Soulmate","Korea","Drama","A moving story about friendship and life."],
@@ -87,7 +87,7 @@ let d=e.target.closest("[data-details]");
 if(d){
 let drama=all.find(x=>x.title===d.dataset.details);
 if(drama){
-modalText.textContent=drama.title+"\n\nCountry: "+drama.country+"\nGenre: "+drama.genre+"\n\n"+drama.desc;
+modalText.textContent=drama.title+"\n\nRelease year: "+drama.year+"\nCountry: "+drama.country+"\nGenre: "+drama.genre+"\nEpisodes: "+drama.episodes+"\nRating: "+drama.rating+"\n\nStoryline: "+drama.desc+"\n\nStreaming coming soon 💗";
 modal.style.display="flex";
 }
 }
