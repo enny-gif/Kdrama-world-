@@ -70,10 +70,10 @@ Your browser does not support HTML video.
 <h3 style="color:#8f2457;">Select an Episode</h3>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-<button class="watch" onclick="alert('Episode 1 is coming soon! 💗')">Episode 1</button>
-<button class="watch" onclick="alert('Episode 2 is coming soon! 💗')">Episode 2</button>
-<button class="watch" onclick="alert('Episode 3 is coming soon! 💗')">Episode 3</button>
-<button class="watch" onclick="alert('Episode 4 is coming soon! 💗')">Episode 4</button>
+<button class="watch" onclick="playEpisode(1)">Episode 1</button>
+<button class="watch" onclick="playEpisode(2)">Episode 2</button>
+<button class="watch" onclick="playEpisode(3)">Episode 3</button>
+<button class="watch" onclick="playEpisode(4)">Episode 4</button>
 </div>
 
 <br>
@@ -87,6 +87,11 @@ Your browser does not support HTML video.
 <footer>♡ KDrama World · Made for drama lovers</footer>
 <div class="modal" id="modal"><div class="box"><h2>Streaming coming soon 💗</h2><p id="modalText">Full episodes are not available yet.</p><button class="close" id="close">Close</button></div></div>
 <script>
+function playEpisode(number){
+const player=document.getElementById("dramaPlayer");
+player.scrollIntoView({behavior:"smooth",block:"center"});
+alert("Episode "+number+" is not connected yet. Authorised video access is coming soon! 💗");
+}
 const series=[
 ["Crash Landing on You","Korea","Romance","A heartfelt romance across two very different worlds.",2019,16,"8.7/10",""],
 ["Business Proposal","Korea","Romance","A funny office romance full of unexpected twists.",2022,12,"8.1/10",""],
