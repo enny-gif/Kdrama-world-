@@ -283,4 +283,42 @@ document.getElementById("dramaForm").addEventListener("submit", async function(e
   }
 });
 </script>
+<script>
+db.collection("adminContent").get().then(snapshot => {
+  snapshot.forEach(doc => {
+    const data = doc.data();
+
+    if (!data.title || !data.category) return;
+
+    const existing = all.find(
+      item => item.title.toLowerCase() === data.title.toLowerCase()
+    );
+
+    const drama = {
+      title: data.title,
+      country: data.country === "South Korea" ? "Korea" : data.country,
+      genre: (data.genre || "Drama").split(",")[0].trim(),
+      desc: data.storyline || "",
+      year: data.year || "",
+      episodes: data.episodes || 0,
+      rating: "",
+      poster: data.poster || ""
+    };
+
+    if (existing) {
+      Object.assign(existing, drama);
+    } else if (data.category === "Movie") {
+      movies.push(drama);
+      all.push(drama);
+    } else {
+      series.push(drama);
+      all.push(drama);
+    }
+  });
+
+  render();
+}).catch(error => {
+  console.error("Could not load dramas:", error);
+});
+</script>
 </body></html>
