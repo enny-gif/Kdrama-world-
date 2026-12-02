@@ -150,7 +150,7 @@ if(e.target===this)this.style.display="none";
 ["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));render();
 </script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBGNSNY2GbtWDQlenBqi2aUd_ahvO5r7lw",
@@ -165,7 +165,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
-
+const db = firebase.firestore();
 const emailInput = document.getElementById("authEmail");
 const passwordInput = document.getElementById("authPassword");
 const message = document.getElementById("authMessage");
@@ -208,4 +208,79 @@ auth.onAuthStateChanged(user => {
     message.textContent = "Logged in as " + user.email;
   }
 });
-</script></body></html>
+</script>
+
+<section id="adminDashboard" style="display:none;padding:25px 6%;background:#fff0f6;border-radius:15px;margin:20px;">
+<h2 style="color:#8f2457;">💗 KDrama World Admin Dashboard</h2>
+<p>Add Korean dramas, Chinese dramas and movies here.</p>
+
+<form id="dramaForm">
+<label>Title</label>
+<input id="title" type="text" placeholder="Drama or movie title" required>
+
+<label>Country</label>
+<select id="adminCountry">
+<option value="South Korea">South Korea</option>
+<option value="China">China</option>
+</select>
+
+<label>Category</label>
+<select id="category">
+<option value="Drama">Drama</option>
+<option value="Movie">Movie</option>
+</select>
+
+<label>Release year</label>
+<input id="year" type="number" placeholder="2026">
+
+<label>Genre</label>
+<input id="adminGenre" type="text" placeholder="Romance, comedy, action">
+
+<label>Number of episodes</label>
+<input id="episodes" type="number" placeholder="16">
+
+<label>Storyline</label>
+<textarea id="storyline" placeholder="Enter the story"></textarea>
+
+<label>Poster image URL</label>
+<input id="poster" type="url" placeholder="Licensed poster link">
+
+<button type="submit" class="watch">Save Drama</button>
+<p id="adminMessage"></p>
+</form>
+</section>
+
+<script>
+auth.onAuthStateChanged(function(user) {
+  const dashboard = document.getElementById("adminDashboard");
+  if (user && user.uid === "gXEAjxT4VUg8Dheo9Lb9rAZ3rVU2") {
+    dashboard.style.display = "block";
+  }
+});
+document.getElementById("dramaForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById("adminMessage");
+  message.textContent = "Saving...";
+
+  try {
+    await db.collection("adminContent").add({
+      title: document.getElementById("title").value,
+      country: document.querySelector("#dramaForm #adminCountry").value,
+      category: document.getElementById("category").value,
+      year: Number(document.getElementById("year").value),
+      genre: document.querySelector("#dramaForm #adminGenre").value,
+      episodes: Number(document.getElementById("episodes").value),
+      storyline: document.getElementById("storyline").value,
+      poster: document.getElementById("poster").value,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    message.textContent = "Saved successfully! 💗";
+    this.reset();
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  }
+});
+</script>
+</body></html>
