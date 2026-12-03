@@ -131,14 +131,43 @@ function filter(){let q=search.value.toLowerCase(),c=country.value,g=genre.value
 document.addEventListener("click",e=>{let s=e.target.closest("[data-save]");if(s){let t=s.dataset.save,a=saved();a=a.includes(t)?a.filter(v=>v!==t):[...a,t];localStorage.setItem(key,JSON.stringify(a));render()}let w=e.target.closest("[data-watch]");if(w){modalText.textContent=w.dataset.watch+" will be available here when authorised streaming rights are in place. Full episodes are not available yet.";modal.style.display="flex"}});
 document.addEventListener("click",e=>{
 let d=e.target.closest("[data-details]");
+
 if(d){
 let drama=all.find(x=>x.title===d.dataset.details);
+
 if(drama){
-modalText.style.whiteSpace="pre-line";
+let castList=(drama.cast||"").split("\n").filter(Boolean);
+
+let castHTML=castList.map(person=>{
+let parts=person.split("|");
+let actor=parts[0].trim();
+let character=(parts[1]||"").trim();
+
+return `<p><button class="save" data-actor="${actor.replace(/"/g,"&quot;")}">${actor}</button> ${character ? "as "+character : ""}</p>`;
+}).join("");
+
+modalText.style.whiteSpace="normal";
 modalText.style.textAlign="left";
-modalText.textContent=drama.title+"\n\nRelease year: "+drama.year+"\nCountry: "+drama.country+"\nGenre: "+drama.genre+"\nEpisodes: "+drama.episodes+"\nRating: "+drama.rating+"\n\nStoryline: "+drama.desc+"\n\nStreaming coming soon 💗";
+
+modalText.innerHTML=
+`<h3>${drama.title}</h3>
+<p>Release year: ${drama.year}</p>
+<p>Country: ${drama.country}</p>
+<p>Genre: ${drama.genre}</p>
+<p>Episodes: ${drama.episodes}</p>
+<p>Rating: ${drama.rating}</p>
+<p>Storyline: ${drama.desc}</p>
+<h3>Cast Members</h3>
+${castHTML || "Cast details coming soon 💗"}
+<p>Streaming coming soon 💗</p>`;
+
 modal.style.display="flex";
 }
+}
+
+let actorButton=e.target.closest("[data-actor]");
+if(actorButton){
+alert("Actor profile: "+actorButton.dataset.actor+" 💗");
 }
 });
 document.getElementById("close").addEventListener("click",function(){
@@ -244,7 +273,8 @@ auth.onAuthStateChanged(user => {
 
 <label>Poster image URL</label>
 <input id="poster" type="url" placeholder="Licensed poster link">
-
+<label>Cast Members</label>
+<textarea id="cast" placeholder="Enter actor names and character names"></textarea>
 <button type="submit" class="watch">Save Drama</button>
 <p id="adminMessage"></p>
 </form>
@@ -273,7 +303,8 @@ document.getElementById("dramaForm").addEventListener("submit", async function(e
       episodes: Number(document.getElementById("episodes").value),
       storyline: document.getElementById("storyline").value,
       poster: document.getElementById("poster").value,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    cast: document.getElementById("cast").value,
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
     message.textContent = "Saved successfully! 💗";
@@ -302,7 +333,8 @@ db.collection("adminContent").get().then(snapshot => {
       year: data.year || "",
       episodes: data.episodes || 0,
       rating: "",
-      poster: data.poster || ""
+      poster: data.poster || "",
+      cast: data.cast || ""
     };
 
     if (existing) {
