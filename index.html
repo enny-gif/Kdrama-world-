@@ -2,15 +2,75 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KDrama World</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff9fc;color:#382431}
-header,.hero,footer{padding:24px 6%;background:linear-gradient(120deg,#f8c5da,#fce8f1)}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:32px;font-weight:900;color:#8f2457}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#8f2457;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding-top:45px;padding-bottom:45px}.hero h1{color:#8f2457;font-size:clamp(30px,6vw,46px)}
-input,select{padding:12px;border:1px solid #edbfd2;border-radius:12px;background:white;font-size:15px}.search{width:min(620px,100%)}
-main{padding:24px 6% 50px}h2{color:#8f2457;margin-top:30px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}
-.card{background:white;border:1px solid #f1d4e0;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #8f245710}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f7f7fa;
+color:#25232a;
+}
+header{
+padding:22px 6%;
+background:#17151b;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+.brand{
+font-size:30px;
+font-weight:900;
+color:#f2a6c5;
+}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+nav a:hover{color:#f2a6c5}
+.hero{
+text-align:center;
+padding:65px 6%;
+background:linear-gradient(120deg,#211b25,#493041);
+color:white;
+}
+.hero h1{
+font-size:clamp(30px,6vw,48px);
+color:#f5b5d0;
+}
+.hero p{line-height:1.7}
+input,select,textarea{
+padding:13px;
+border:1px solid #ddd;
+border-radius:8px;
+background:white;
+font-size:15px;
+max-width:100%;
+}
+.search{width:min(620px,100%)}
+main{padding:25px 6% 50px}
+h2{color:#8f4267;margin-top:35px}
+.filters{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+gap:18px;
+}
+.card{
+background:white;
+border:1px solid #eee;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 15px #0000000b;
+}
 .poster{
 height:230px;
 background-size:cover;
@@ -21,23 +81,110 @@ align-items:center;
 justify-content:center;
 text-align:center;
 padding:14px;
-color:#8f2457;
+color:#8f4267;
 font-size:20px;
 font-weight:bold;
+background-color:#f5eaf0;
 }
-.card-body{padding:13px}.card h3{font-size:16px;margin:0 0 8px}.meta,.note{font-size:12px;color:#896b7a}.card p{font-size:13px;line-height:1.4;min-height:36px}
-button{border:0;border-radius:20px;padding:9px 11px;font-weight:bold;cursor:pointer}.save{background:#fbe0ec;color:#98265d}.save.saved{background:#98265d;color:white}.watch{background:#c13d7c;color:white}
-.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{display:none;background:white;padding:16px;border-radius:12px}
-footer{text-align:center;color:#70485c}.modal{display:none;position:fixed;inset:0;background:#25121dcc;align-items:center;justify-content:center;padding:20px}
-.box{background:white;border-radius:18px;padding:25px;max-width:400px;text-align:center}.box h2{margin-top:0}.close{background:#6b5260;color:white}
+.card-body{padding:14px}
+.card h3{font-size:16px;margin:0 0 8px}
+.meta,.note{font-size:12px;color:#888}
+.card p{font-size:13px;line-height:1.5;min-height:36px}
+button{
+border:0;
+border-radius:8px;
+padding:10px 13px;
+font-weight:bold;
+cursor:pointer;
+}
+.save{background:#f8e4ed;color:#8f4267}
+.save.saved{background:#8f4267;color:white}
+.watch{background:#a84672;color:white}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{
+display:none;
+background:white;
+padding:16px;
+border-radius:10px;
+}
+footer{
+text-align:center;
+padding:25px;
+background:#17151b;
+color:white;
+}
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000b;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:1000;
+}
+.box{
+background:white;
+border-radius:14px;
+padding:25px;
+max-width:450px;
+width:100%;
+max-height:85vh;
+overflow:auto;
+text-align:center;
+}
+.box h2{margin-top:0}
+.close{background:#333;color:white}
+#account,#streaming{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-top:30px;
+}
+#adminDashboard{
+background:white!important;
+border:1px solid #eee;
+}
+#dramaForm{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+#dramaForm input,#dramaForm select,#dramaForm textarea{
+width:100%;
+}
+@media(max-width:600px){
+.brand{font-size:25px}
+header{align-items:flex-start}
+.hero{padding:45px 5%}
+}
 </style></head><body>
 <header><div><div class="brand">♡ KDrama World</div><div>Your little world of Korean & Chinese dramas</div></div>
 <nav><a href="#series">Series</a><a href="#movies">Movies</a><a href="#watchlist">My Watchlist</a></nav></header>
 <section class="hero"><h1>Find your next favourite drama ✨</h1>
 <p>Explore Korean and Chinese dramas, discover new stories, and save the ones you want to watch.</p>
-<input id="search" class="search" placeholder="Search titles, genres or countries..."></section>
-<main><div class="filters"><select id="country"><option value="">All countries</option><option>Korea</option><option>China</option></select>
-<select id="genre"><option value="">All genres</option><option>Romance</option><option>Comedy</option><option>Drama</option><option>Fantasy</option><option>Thriller</option></select></div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+<input id="search" class="search" placeholder="Search dramas, genres or countries...">
+<button id="searchBtn" class="watch">Search</button>
+</div>
+</section>
+<main>
+<div class="filters">
+<select id="country">
+<option value="">All countries</option>
+<option value="Korea">Korea</option>
+<option value="China">China</option>
+</select>
+
+<select id="genre">
+<option value="">All genres</option>
+<option>Romance</option>
+<option>Comedy</option>
+<option>Drama</option>
+<option>Fantasy</option>
+<option>Thriller</option>
+</select>
+</div>
 <section id="series"><h2>Popular Series</h2><div class="grid" id="seriesGrid"></div></section>
 <section id="movies"><h2>Movies</h2><div class="grid" id="moviesGrid"></div></section><p class="empty" id="empty">No titles match your search.</p>
 <section id="watchlist"><h2>♡ My Watchlist</h2><p class="note">Saved titles stay in this browser on this device.</p><div class="grid" id="watchGrid"></div><p class="empty" id="watchEmpty">Your list is empty. Tap “＋ My List” on a title to save it.</p></section>
@@ -176,7 +323,12 @@ document.getElementById("modal").style.display="none";
 document.getElementById("modal").addEventListener("click",function(e){
 if(e.target===this)this.style.display="none";
 });
-["search","country","genre"].forEach(id=>document.getElementById(id).addEventListener("input",filter));render();
+document.getElementById("searchBtn").addEventListener("click",filter);
+document.getElementById("search").addEventListener("keydown",function(e){
+if(e.key==="Enter")filter();
+});
+["country","genre"].forEach(id=>document.getElementById(id).addEventListener("change",filter));
+render();
 </script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
