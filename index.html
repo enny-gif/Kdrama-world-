@@ -274,7 +274,26 @@ return `<article class="card" data-title="${x.title.toLowerCase()}" data-country
 </div></article>`;
 }function render(){seriesGrid.innerHTML=series.map(card).join("");moviesGrid.innerHTML=movies.map(card).join("");renderList();filter()}
 function renderList(){let list=all.filter(x=>saved().includes(x.title));watchGrid.innerHTML=list.map(card).join("");watchEmpty.style.display=list.length?"none":"block"}
-function filter(){let q=search.value.toLowerCase(),c=country.value,g=genre.value,n=0;document.querySelectorAll("#seriesGrid .card,#moviesGrid .card").forEach(el=>{let ok=(el.textContent.toLowerCase().includes(q))&&(!c||el.dataset.country===c)&&(!g||el.dataset.genre===g);el.style.display=ok?"":"none";if(ok)n++});empty.style.display=n?"none":"block"}
+function filter(){
+const q=document.getElementById("search").value.trim().toLowerCase();
+const c=document.getElementById("country").value;
+const g=document.getElementById("genre").value;
+let n=0;
+
+document.querySelectorAll("#seriesGrid .card,#moviesGrid .card").forEach(el=>{
+const title=el.querySelector("h3").textContent.toLowerCase();
+const text=el.textContent.toLowerCase();
+
+const ok=(title.includes(q)||text.includes(q))&&
+(!c||el.dataset.country===c)&&
+(!g||el.dataset.genre===g);
+
+el.style.display=ok?"":"none";
+if(ok)n++;
+});
+
+document.getElementById("empty").style.display=n?"none":"block";
+}
 document.addEventListener("click",e=>{let s=e.target.closest("[data-save]");if(s){let t=s.dataset.save,a=saved();a=a.includes(t)?a.filter(v=>v!==t):[...a,t];localStorage.setItem(key,JSON.stringify(a));render()}let w=e.target.closest("[data-watch]");if(w){modalText.textContent=w.dataset.watch+" will be available here when authorised streaming rights are in place. Full episodes are not available yet.";modal.style.display="flex"}});
 document.addEventListener("click",e=>{
 let d=e.target.closest("[data-details]");
