@@ -449,6 +449,21 @@ auth.onAuthStateChanged(user => {
 <button type="submit" class="watch">Save Drama</button>
 <p id="adminMessage"></p>
 </form>
+<h3>Edit Existing Drama</h3>
+
+<label>Select Drama</label>
+<select id="editDramaSelect">
+<option value="">Choose a drama</option>
+</select>
+
+<label>Update Cast Members</label>
+<textarea id="editCast" placeholder="Actor | Character"></textarea>
+
+<button type="button" id="updateCastBtn" class="watch">
+Update Cast
+</button>
+
+<p id="editMessage"></p>
 </section>
 
 <script>
@@ -522,6 +537,62 @@ db.collection("adminContent").get().then(snapshot => {
   render();
 }).catch(error => {
   console.error("Could not load dramas:", error);
+});
+</script>
+<script>
+const editSelect = document.getElementById("editDramaSelect");
+const editCast = document.getElementById("editCast");
+const editMessage = document.getElementById("editMessage");
+
+db.collection("adminContent").get().then(snapshot => {
+  snapshot.forEach(doc => {
+    const data = doc.data();
+
+    if (!data.title) return;
+
+    const option = document.createElement("option");
+    option.value = doc.id;
+    option.textContent = data.title;
+    editSelect.appendChild(option);
+  });
+});
+
+editSelect.addEventListener("change", async function() {
+  editCast.value = "";
+
+  if (!this.value) return;
+
+  const doc = await db.collection("adminContent")
+    .doc(this.value).get();
+
+  if (doc.exists) {
+    editCast.value = doc.data().cast || "";
+  }
+});
+
+document.getElementById("updateCastBtn")
+.addEventListener("click", async function() {
+  const user = auth.currentUser;
+
+  if (!user || user.uid !== "gXEAjxT4VUg8Dheo9Lb9rAZ3rVU2") {
+    editMessage.textContent = "Admin access required.";
+    return;
+  }
+
+  if (!editSelect.value) {
+    editMessage.textContent = "Please select a drama.";
+    return;
+  }
+
+  try {
+    await db.collection("adminContent")
+      .doc(editSelect.value)
+      .update({cast: editCast.value});
+
+    editMessage.textContent = "Cast updated successfully! ❤️";
+  } catch (error) {
+    editMessage.textContent = "Error: " + error.message;
+  }
 });
 </script>
 </body></html>
